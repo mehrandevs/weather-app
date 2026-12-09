@@ -1,3 +1,4 @@
+import { ToastContainer } from "react-toastify";
 import "./globals.css";
 import localFont from "next/font/local";
 export const metadata = {
@@ -15,7 +16,10 @@ const inter = localFont({
 export default function RootLayout({ children }) {
   return (
     <html lang="en">
-      <body className={inter.variable}>{children}</body>
+      <body className={inter.variable}>
+        <ToastContainer position="top-center" />
+        {children}
+      </body>
     </html>
   );
 }
