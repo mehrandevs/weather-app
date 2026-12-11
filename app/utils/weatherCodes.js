@@ -1,0 +1,35 @@
+export const weatherCodes = {
+  0: {
+    day: "Sunny",
+    night: "Clear night",
+  },
+  1: {
+    day: "Mostly sunny",
+    night: "Mostly clear",
+  },
+  2: {
+    day: "Partly cloudy",
+    night: "Partly cloudy",
+  },
+  3: {
+    day: "Overcast",
+    night: "Overcast",
+  },
+  45: "Foggy",
+  48: "Freezing fog",
+  51: "Light drizzle",
+  53: "Moderate drizzle",
+  55: "Heavy drizzle",
+  61: "Light rain",
+  63: "Moderate rain",
+  65: "Heavy rain",
+  71: "Light snowfall",
+  73: "Moderate snowfall",
+  75: "Heavy snowfall",
+  80: "Light rain showers",
+  81: "Moderate rain showers",
+  82: "Heavy rain showers",
+  95: "Thunderstorm",
+  96: "Thunderstorm with hail",
+  99: "Severe thunderstorm with hail",
+};

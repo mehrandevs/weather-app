@@ -1,8 +1,6 @@
 const BASE_URL = "https://api.open-meteo.com/v1/forecast";
 
 const getWeather = async (latitude, longitude) => {
-  console.log(latitude, longitude);
-
   try {
     const params = new URLSearchParams({
       latitude,
@@ -12,8 +10,8 @@ const getWeather = async (latitude, longitude) => {
         "temperature_2m",
         "relative_humidity_2m",
         "weather_code",
+        "apparent_temperature",
         "wind_speed_10m",
-        // "time",
         "precipitation",
         "is_day",
       ].join(","),
@@ -48,14 +46,25 @@ const getWeather = async (latitude, longitude) => {
       throw new Error("Failed to fetch weather data");
     }
     const data = await res.json();
+    const currentTime = data.current.time;
+    const currentHourIndex = data.hourly.time.findIndex(
+      (item) => item === currentTime,
+    );
+
+    const precipitationProbability =
+      currentHourIndex !== -1
+        ? data.hourly.precipitation_probability[currentHourIndex]
+        : null;
 
     return {
       current: {
         temperature: data.current.temperature_2m,
+        feelsLike: data.current.apparent_temperature,
         humidity: data.current.relative_humidity_2m,
         weatherCode: data.current.weather_code,
         windSpeed: data.current.wind_speed_10m,
         precipitation: data.current.precipitation,
+        precipitationProbability,
         isDay: data.current.is_day,
         time: data.current.time,
       },

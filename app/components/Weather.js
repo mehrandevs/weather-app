@@ -1,6 +1,7 @@
 "use client";
 import React, { useEffect, useState } from "react";
 import getWeather from "../services/getWeather";
+import CurrentWeather from "./CurrentWeather";
 
 const Weather = ({ location }) => {
   const [dataWeather, setDataWeather] = useState([]);
@@ -27,9 +28,14 @@ const Weather = ({ location }) => {
 
     fetchWeather();
   }, [location]);
-  console.log(dataWeather);
+  //   console.log(dataWeather);
 
-  return <div>درسته</div>;
+  return (
+    <>
+      <h1>{error && error}</h1>
+      <CurrentWeather weather={dataWeather.current} loading={loading} />
+    </>
+  );
 };
 
 export default Weather;
