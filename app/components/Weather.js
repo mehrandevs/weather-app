@@ -3,11 +3,14 @@ import React, { useEffect, useState } from "react";
 import getWeather from "../services/getWeather";
 import CurrentWeather from "./CurrentWeather";
 
-const Weather = ({ location }) => {
+const Weather = ({ location, onWeatherChange }) => {
   const [dataWeather, setDataWeather] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
 
+  useEffect(() => {
+    onWeatherChange(dataWeather);
+  }, [dataWeather]);
   useEffect(() => {
     if (!location) {
       setLoading(true);
