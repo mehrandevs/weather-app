@@ -2,6 +2,7 @@
 import React, { useEffect, useState } from "react";
 import getWeather from "../services/getWeather";
 import CurrentWeather from "./CurrentWeather";
+import HourlyForecast from "./HourlyForecast";
 
 const Weather = ({ location, onWeatherChange }) => {
   const [dataWeather, setDataWeather] = useState([]);
@@ -37,6 +38,11 @@ const Weather = ({ location, onWeatherChange }) => {
     <>
       <h1>{error && error}</h1>
       <CurrentWeather weather={dataWeather.current} loading={loading} />
+      <HourlyForecast
+        weather={dataWeather.hourly}
+        currentTime={dataWeather.current?.time}
+        loading={loading}
+      />
     </>
   );
 };

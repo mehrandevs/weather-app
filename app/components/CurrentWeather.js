@@ -8,8 +8,6 @@ import { formatDate } from "../services/formatDate";
 import Image from "next/image";
 import { getWeatherIcon } from "../utils/getWeatherIcon";
 const CurrentWeather = ({ weather, loading }) => {
-  console.log(weather);
-
   const description = weatherCodes[weather?.weatherCode];
 
   const weatherDescription =
