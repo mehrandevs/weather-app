@@ -3,6 +3,7 @@ import React, { useEffect, useState } from "react";
 import getWeather from "../services/getWeather";
 import CurrentWeather from "./CurrentWeather";
 import HourlyForecast from "./HourlyForecast";
+import DailyForecast from "./DailyForecast";
 
 const Weather = ({ location, onWeatherChange }) => {
   const [dataWeather, setDataWeather] = useState([]);
@@ -32,7 +33,6 @@ const Weather = ({ location, onWeatherChange }) => {
 
     fetchWeather();
   }, [location]);
-  //   console.log(dataWeather);
 
   return (
     <>
@@ -43,6 +43,7 @@ const Weather = ({ location, onWeatherChange }) => {
         currentTime={dataWeather.current?.time}
         loading={loading}
       />
+      <DailyForecast weather={dataWeather.daily} loading={loading} />
     </>
   );
 };

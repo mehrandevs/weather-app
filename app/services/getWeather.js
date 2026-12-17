@@ -37,7 +37,7 @@ const getWeather = async (latitude, longitude) => {
         "sunset",
       ].join(","),
 
-      forecast_days: 7,
+      forecast_days: 8,
       timezone: "auto",
     });
     const res = await fetch(`${BASE_URL}?${params}`);

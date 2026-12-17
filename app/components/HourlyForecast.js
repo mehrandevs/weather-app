@@ -15,8 +15,6 @@ import Image from "next/image";
 import { getWeatherIcon } from "../utils/getWeatherIcon";
 
 const HourlyForecast = ({ weather, loading, currentTime }) => {
-  console.log(weather);
-  console.log("currentTime:" + currentTime);
   const [times, setTimes] = useState([]);
   const [temperatures, setTemperatures] = useState([]);
   const [weatherCodes, SetWeatherCodes] = useState([]);
