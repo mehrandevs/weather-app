@@ -1,14 +1,14 @@
 # Weather App
 
-A modern, responsive weather application built with **Next.js**, **React**, and **Tailwind CSS**. Get real-time weather information, explore hourly and 7-day forecasts, and search for weather conditions in cities around the world.
+A modern, responsive weather application built with **Next.js**, **React**, and **Tailwind CSS**. Get current weather information, explore hourly and 7-day forecasts, and search for weather conditions in cities around the world.
 
 **[Live Demo](https://weather-app-mehrandevs.vercel.app/)**
 
 ## Features
 
 - **Current Weather:** View current temperature and weather conditions.
-- **City Search:** Search for cities and explore their weather information.
-- **Current Location:** Get weather information based on your device's location.
+- **City Search:** Search for cities and retrieve their geographic coordinates.
+- **Current Location:** Detect your device's location and display the corresponding city and weather information.
 - **Location Memory:** Remembers your last selected location.
 - **Hourly Forecast:** Check upcoming weather conditions throughout the day.
 - **7-Day Forecast:** View weather predictions for the next seven days.
@@ -27,8 +27,10 @@ A modern, responsive weather application built with **Next.js**, **React**, and 
 | React | User interface |
 | JavaScript | Application logic |
 | Tailwind CSS | Styling and responsive design |
-| Open-Meteo API | Weather data and forecasts |
-| Nominatim | Location search and geocoding |
+| Open-Meteo Geocoding API | City search and geographic coordinates |
+| Open-Meteo Weather API | Current weather and forecasts |
+| Nominatim API | Reverse geocoding and location identification |
+| Browser Geolocation API | Accessing the user's device coordinates |
 | React Icons | Interface icons |
 | React Toastify | Notifications |
 | React Loading Skeleton | Loading states |
@@ -36,8 +38,52 @@ A modern, responsive weather application built with **Next.js**, **React**, and 
 
 ## APIs & Data Sources
 
-- **[Open-Meteo](https://open-meteo.com/):** Provides current weather conditions, hourly forecasts, and daily forecasts.
-- **[Nominatim](https://nominatim.org/):** Used for location search and geocoding.
+This application uses three external APIs and browser geolocation to handle city search, location detection, and weather data.
+
+### 1. Open-Meteo Geocoding API
+
+Used when a user searches for a city by name.
+
+- Accepts a city name as input.
+- Returns matching location information.
+- Provides geographic coordinates (latitude and longitude).
+
+### 2. Nominatim API
+
+Used for reverse geocoding when the user accesses their current location.
+
+- Receives the coordinates obtained from the browser's Geolocation API.
+- Converts geographic coordinates into readable location information.
+- Returns details such as city and country.
+
+### 3. Open-Meteo Weather API
+
+Used to retrieve weather information based on geographic coordinates.
+
+- Current weather conditions.
+- Hourly weather forecasts.
+- 7-day weather forecasts.
+- Additional weather details such as humidity, wind speed, and precipitation.
+
+### Browser Geolocation API
+
+The browser's built-in Geolocation API obtains the user's current geographic coordinates with their permission. These coordinates are then used with Nominatim to identify the location and Open-Meteo to retrieve weather data.
+
+### Location and Weather Flow
+
+**City Search:**
+
+1. The user enters a city name.
+2. Open-Meteo Geocoding API searches for the location.
+3. The selected city's coordinates are passed to Open-Meteo Weather API.
+4. Weather information is displayed.
+
+**Current Location:**
+
+1. The browser requests permission to access the user's location.
+2. Browser Geolocation API retrieves the coordinates.
+3. Nominatim converts the coordinates into readable location information.
+4. Open-Meteo Weather API retrieves weather data using the same coordinates.
 
 ## Project Structure
 
@@ -85,4 +131,5 @@ It also includes PWA functionality, allowing users to install the application on
 Frontend Developer
 
 - **GitHub:** [@mehrandevs](https://github.com/mehrandevs)
+- **Instagram:** [@mehrandevs](https://www.instagram.com/mehrandevs)
 - **Live Demo:** [Weather App](https://weather-app-mehrandevs.vercel.app/)
